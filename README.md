@@ -66,20 +66,22 @@ Bukti pengujian Tugas 10 tersimpan di [docs/screenshots/tugas-10](docs/screensho
 | Tampilan halaman Membership — Desktop (1280×900) | [09](docs/screenshots/tugas-10/09-frontend-desktop-catalog.png) |
 | Tampilan halaman Membership — Mobile (390×844) | [10](docs/screenshots/tugas-10/10-frontend-mobile-catalog.png) |
 | Verifikasi alur CRUD langsung melalui antarmuka Membership (Add → Edit → Delete) | [11](docs/screenshots/tugas-10/11-frontend-ui-crud-verified.png) |
+| Prisma Studio — Tabel PostgreSQL `MembershipPlan` (12 paket awal hasil seed) | [12](docs/screenshots/tugas-10/12-prisma-studio-table.png) |
+| Prisma Studio — Data uji tersimpan di PostgreSQL (`Showing 13 of 13`) | [13](docs/screenshots/tugas-10/13-prisma-studio-persisted.png) |
 
 ## Bukti pengerjaan — Tugas 9 (Arsip)
 
-Bukti Tugas 9 tetap dipertahankan di [docs/screenshots](docs/screenshots/):
+Bukti Tugas 9 disimpan terpisah di [docs/screenshots/tugas-9](docs/screenshots/tugas-9/):
 
 | Tahap | Bukti |
 | --- | --- |
-| Nest CLI, entity dan field | [01](docs/screenshots/01-cli-entity.png) |
-| Controller, dependency injection dan service CRUD | [02](docs/screenshots/02-controller.png), [03](docs/screenshots/03-service.png) |
-| Validasi DTO create/update dan ValidationPipe global | [04](docs/screenshots/04-validation.png), [05](docs/screenshots/05-global-pipe.png) |
-| GET daftar, POST, GET detail, PATCH | [06](docs/screenshots/06-get-list.png), [07](docs/screenshots/07-create.png), [08](docs/screenshots/08-get-one.png), [09](docs/screenshots/09-update.png) |
-| Duplikat (409), validasi (400), DELETE (204), ID terhapus (404) | [10](docs/screenshots/10-conflict.png), [11](docs/screenshots/11-validation-error.png), [12](docs/screenshots/12-delete.png), [13](docs/screenshots/13-not-found.png) |
-| Form, tambah paket, ganti paket, hapus paket | [14](docs/screenshots/14-frontend-form.png), [15](docs/screenshots/15-frontend-created.png), [16](docs/screenshots/16-frontend-updated.png), [17](docs/screenshots/17-frontend-deleted.png) |
-| Katalog Membership (tambah, ubah, hapus) | [18](docs/screenshots/18-customer-created.png), [19](docs/screenshots/19-customer-updated.png), [20](docs/screenshots/20-customer-deleted.png) |
+| Nest CLI (`nest g resource`) dan entity `MembershipPlan` | [01](docs/screenshots/tugas-9/01-cli-entity.png) |
+| Controller, dependency injection, dan service CRUD (in-memory array) | [02](docs/screenshots/tugas-9/02-controller.png), [03](docs/screenshots/tugas-9/03-service.png) |
+| Validasi DTO (`class-validator`) dan `ValidationPipe` global + log server NestJS | [04](docs/screenshots/tugas-9/04-validation.png), [05](docs/screenshots/tugas-9/05-global-pipe.png) |
+| REST Client: GET daftar, POST (201), GET detail (200), PATCH (200) | [06](docs/screenshots/tugas-9/06-get-list.png), [07](docs/screenshots/tugas-9/07-create.png), [08](docs/screenshots/tugas-9/08-get-one.png), [09](docs/screenshots/tugas-9/09-update.png) |
+| REST Client: Duplikat (409), validasi (400), DELETE (204), ID terhapus (404) | [10](docs/screenshots/tugas-9/10-conflict.png), [11](docs/screenshots/tugas-9/11-validation-error.png), [12](docs/screenshots/tugas-9/12-delete.png), [13](docs/screenshots/tugas-9/13-not-found.png) |
+| Frontend Membership: modal tambah & paket baru tampil di katalog | [14](docs/screenshots/tugas-9/14-frontend-add-modal.png), [15](docs/screenshots/tugas-9/15-frontend-created.png) |
+| Frontend Membership: modal edit, paket berubah, & paket dihapus kembali ke 12 paket awal | [16](docs/screenshots/tugas-9/16-frontend-edit-modal.png), [17](docs/screenshots/tugas-9/17-frontend-updated.png), [18](docs/screenshots/tugas-9/18-frontend-deleted.png) |
 
 ## Build & pengujian
 
