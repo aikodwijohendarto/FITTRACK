@@ -64,7 +64,7 @@ Bukti pengujian Tugas 10 tersimpan di [docs/screenshots/tugas-10](docs/screensho
 | Pengujian DELETE (204), GET setelah hapus (404), dan verifikasi jumlah baris PostgreSQL (12) | [07](docs/screenshots/tugas-10/07-api-delete-notfound.png) |
 | Bonus endpoint query lanjutan: statistik (`count`/`groupBy`/`aggregate`) dan filter (`where`) | [08](docs/screenshots/tugas-10/08-api-bonus-stats-filter.png) |
 | Tampilan halaman Membership — Desktop (1280×900) | [09](docs/screenshots/tugas-10/09-frontend-desktop-catalog.png) |
-| Tampilan halaman Membership — Mobile (412×844) | [10](docs/screenshots/tugas-10/10-frontend-mobile-catalog.png) |
+| Tampilan halaman Membership — Mobile (390×844) | [10](docs/screenshots/tugas-10/10-frontend-mobile-catalog.png) |
 | Verifikasi alur CRUD langsung melalui antarmuka Membership (Add → Edit → Delete) | [11](docs/screenshots/tugas-10/11-frontend-ui-crud-verified.png) |
 
 ## Bukti pengerjaan — Tugas 9 (Arsip)
