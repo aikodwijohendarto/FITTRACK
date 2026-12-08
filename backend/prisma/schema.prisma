@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlanCategory {
+  regular
+  coaching
+  student
+}
+
+model MembershipPlan {
+  id           Int          @id @default(autoincrement())
+  name         String       @db.VarChar(64)
+  category     PlanCategory
+  price        Int
+  durationDays Int          @map("duration_days")
+  benefits     String[]
+  active       Boolean      @default(true)
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@unique([category, name])
+  @@map("membership_plans")
+}

@@ -43,6 +43,6 @@ export class MembershipPlansController {
   @Delete(':id')
   @HttpCode(204)
   remove(@Param('id', ParseIntPipe) id: number) {
-    this.plans.remove(id);
+    return this.plans.remove(id);
   }
 }

@@ -37,3 +37,10 @@ POST {{base}}
 Content-Type: application/json
 
 {"name":"Foundation","category":"regular","price":85000,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
+
+### Bonus: Membership plan statistics (count, groupBy, aggregate)
+GET http://127.0.0.1:3000/api/membership-plan-stats
+
+### Bonus: Filter plans (where category, active, maxPrice)
+GET http://127.0.0.1:3000/api/membership-plan-stats/filter?category=regular&active=true&maxPrice=300000
+
