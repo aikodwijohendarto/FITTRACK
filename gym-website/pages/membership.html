@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <title>
+   Membership | FitTrack Fitness Club
+  </title>
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
+  <script defer src="../js/plan-common.js"></script>
+  <script defer src="../js/membership.js"></script>
+  <script defer src="../js/manage-plans.js"></script>
+ </head>
+ <body>
+  <a class="skip" href="#main">
+   Skip to main content
+  </a>
+  <header>
+   <div class="wrap bar">
+    <a aria-label="FitTrack Fitness Club home" class="brand" href="../index.html">
+     <span aria-hidden="true" class="symbol">
+      <i>
+      </i>
+      <i>
+      </i>
+      <i>
+      </i>
+     </span>
+     <span>
+      <strong>
+       FitTrack
+      </strong>
+      <small>
+       Fitness Club
+      </small>
+     </span>
+    </a>
+    <nav aria-label="Primary">
+     <ul>
+      <li>
+       <a href="../index.html">
+        Home
+       </a>
+      </li>
+      <li>
+       <a href="about.html">
+        About
+       </a>
+      </li>
+      <li>
+       <a href="facilities.html">
+        Facilities
+       </a>
+      </li>
+      <li>
+       <a aria-current="page" href="membership.html">
+        Membership
+       </a>
+      </li>
+      <li>
+       <a href="contact.html">
+        Contact
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <main id="main" tabindex="-1">
+   <section class="band membership-head">
+    <div class="wrap">
+     <h1 class="page-title">Manage membership plans</h1>
+     <p class="lead-copy">Add, edit and remove packages from your club catalogue.</p>
+    </div>
+   </section>
+   <section class="band paper membership-catalog">
+    <div class="wrap">
+     <div class="catalog-intro">
+      <div>
+       <h2>Sample membership packages</h2>
+       <p>Each price covers the full term shown. The one-time registration fee is separate.</p>
+      </div>
+      <dl class="registration">
+       <dt>Sample registration fee</dt>
+       <dd>IDR 50,000 <span>one time</span></dd>
+      </dl>
+     </div>
+    <button class="action" type="button" id="add-plan" hidden>Add plan</button>
+    <p id="plan-notice" role="status"></p>
+    <div id="manage-plans" hidden>
+     <label>Saved package <select id="managed-plan"></select></label>
+     <button class="manage-button" type="button" id="edit-saved">Edit</button>
+     <button class="manage-button" type="button" id="delete-saved">Delete</button>
+    </div>
+     <dialog id="plan-editor" aria-labelledby="editor-title">
+      <form>
+       <h2 id="editor-title">Add plan</h2>
+       <label>Category <select name="category"><option value="regular">Regular</option><option value="coaching">Coaching</option><option value="student">Student</option></select></label>
+       <label>Package template <select name="nameChoice"></select></label>
+       <label>Package name <input name="packageName" required minlength="2" maxlength="64" placeholder="Enter a unique package name"></label>
+       <fieldset><legend>Included benefits</legend><ul id="package-benefits"></ul></fieldset>
+       <div class="plan-total"><strong>Total package price</strong><output id="package-total" aria-live="polite"></output><small>Registration fee is separate.</small></div>
+       <p role="alert"></p>
+       <div class="plan-controls"><button class="action" type="submit">Save plan</button><button type="button" class="manage-button" data-cancel>Cancel</button></div>
+      </form>
+     </dialog>
+     <fieldset class="plan-selector">
+      <legend class="visually-hidden">Choose a membership category</legend>
+      <input type="radio" class="visually-hidden plan-option" name="plan-category" id="plan-regular" checked aria-controls="plans-regular">
+      <label for="plan-regular">Regular</label>
+      <input type="radio" class="visually-hidden plan-option" name="plan-category" id="plan-coaching" aria-controls="plans-coaching">
+      <label for="plan-coaching">Coaching</label>
+      <input type="radio" class="visually-hidden plan-option" name="plan-category" id="plan-student" aria-controls="plans-student">
+      <label for="plan-student">Student</label>
+      <section class="plan-panel" id="plans-regular" aria-labelledby="heading-regular">
+       <h3 id="heading-regular">Regular plans</h3>
+       <p>Independent training with gym-floor access.</p>
+       <div class="plan-grid">
+        <article class="plan">
+         <h4>Day Pass</h4>
+         <p class="price">IDR 50,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>1 day</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access for one visit.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Day Pass">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Foundation</h4>
+         <p class="price">IDR 250,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>1 month</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and one orientation.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Foundation">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Progress</h4>
+         <p class="price">IDR 675,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>3 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access, one orientation and two coach check-ins.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Progress">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Endurance</h4>
+         <p class="price">IDR 1,200,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>6 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access, one orientation and three coach check-ins.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Endurance">Ask about this plan</a>
+        </article>
+       </div>
+      </section>
+      <section class="plan-panel" id="plans-coaching" aria-labelledby="heading-coaching">
+       <h3 id="heading-coaching">Coaching plans</h3>
+       <p>Structured training with support from a coach.</p>
+       <div class="plan-grid">
+        <article class="plan">
+         <h4>Technique Start</h4>
+         <p class="price">IDR 500,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>1 month</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and four coached sessions focused on technique.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Technique Start">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Strength Builder</h4>
+         <p class="price">IDR 1,500,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>1 month</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and twelve coached strength sessions.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Strength Builder">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Training Block</h4>
+         <p class="price">IDR 2,800,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>2 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and twenty-four coached sessions.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Training Block">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Performance Cycle</h4>
+         <p class="price">IDR 4,000,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>3 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and thirty-six coached sessions.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Performance Cycle">Ask about this plan</a>
+        </article>
+       </div>
+      </section>
+      <section class="plan-panel" id="plans-student" aria-labelledby="heading-student">
+       <h3 id="heading-student">Student plans</h3>
+       <p>Sample gym-floor plans for students.</p>
+       <div class="plan-grid">
+        <article class="plan">
+         <h4>Campus Month</h4>
+         <p class="price">IDR 180,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>1 month</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and one orientation.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Campus Month">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Campus Flex</h4>
+         <p class="price">IDR 330,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>2 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access and one orientation.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Campus Flex">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Campus Term</h4>
+         <p class="price">IDR 475,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>3 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access, one orientation and one coach check-in.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Campus Term">Ask about this plan</a>
+        </article>
+        <article class="plan">
+         <h4>Campus Semester</h4>
+         <p class="price">IDR 750,000</p>
+         <dl>
+          <dt>Duration</dt>
+          <dd>6 months</dd>
+          <dt>Included</dt>
+          <dd>Gym-floor access, one orientation and two coach check-ins.</dd>
+         </dl>
+         <a class="action plan-link" href="contact.html" aria-label="Ask about Campus Semester">Ask about this plan</a>
+        </article>
+       </div>
+      </section>
+     </fieldset>
+    </div>
+   </section>
+   <section class="band" id="plan-comparison">
+    <div class="wrap">
+     <h2>
+      Compare Foundation and Progress
+     </h2>
+     <table>
+      <caption>
+       Sample package terms and inclusions
+      </caption>
+      <thead>
+       <tr>
+        <th scope="col">
+         Feature
+        </th>
+        <th scope="col">
+         Foundation
+        </th>
+        <th scope="col">
+         Progress
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <th scope="row">
+         Duration
+        </th>
+        <td>
+         One month
+        </td>
+        <td>
+         Three months
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Total price
+        </th>
+        <td>
+         IDR 250,000
+        </td>
+        <td>
+         IDR 675,000
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Gym-floor access
+        </th>
+        <td>
+         Included
+        </td>
+        <td>
+         Included
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Orientation
+        </th>
+        <td>
+         One session
+        </td>
+        <td>
+         One session
+        </td>
+       </tr>
+       <tr>
+        <th scope="row">
+         Coach check-ins
+        </th>
+        <td>
+         None
+        </td>
+        <td>
+         Two sessions
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <div class="actions">
+      <a class="action" href="contact.html">
+       Contact the club about membership
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer>
+   <div class="wrap footer-inner">
+    <a aria-label="FitTrack Fitness Club home" class="brand" href="../index.html">
+     <span aria-hidden="true" class="symbol">
+      <i>
+      </i>
+      <i>
+      </i>
+      <i>
+      </i>
+     </span>
+     <span>
+      <strong>
+       FitTrack
+      </strong>
+      <small>
+       Fitness Club
+      </small>
+     </span>
+    </a>
+    <a class="text-link" href="contact.html">
+     Contact FitTrack Fitness Club
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>

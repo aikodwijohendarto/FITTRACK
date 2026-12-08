@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360">
+  <defs>
+    <pattern id="blocks" width="160" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+      <rect width="160" height="100" fill="#f7f6ed"/>
+      <rect x="6" y="6" width="92" height="39" rx="4" fill="#d7d9cb"/>
+      <rect x="104" y="6" width="50" height="39" rx="4" fill="#e2dfd0"/>
+      <rect x="6" y="51" width="148" height="43" rx="4" fill="#dedfd3"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="360" fill="url(#blocks)"/>
+  <path d="M34 0H245L296 120 130 177 60 96Z M886 217l147-32 87 42v133H935Z" fill="#bdd6a8"/>
+  <path d="M813 -50Q689 65 795 170T772 411" fill="none" stroke="#a6ccd2" stroke-width="52"/>
+  <g fill="none" stroke="#c3bfaa" stroke-width="22"><path id="road" d="M-30 320L319 205 543 199 1150 46 M450 -35L512 122 618 265 637 390"/></g>
+  <use href="#road" fill="none" stroke="#fff9db" stroke-width="16"/>
+  <circle cx="549" cy="190" r="31" fill="#202420" opacity=".15"/>
+  <path d="M549 190q-24-27-24-41a24 24 0 0 1 48 0q0 14-24 41Z" fill="#202420"/>
+  <circle cx="549" cy="149" r="9" fill="#c5f24a"/>
+  <rect x="583" y="122" width="126" height="42" rx="7" fill="#202420"/>
+  <text x="646" y="150" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="22">FitTrack</text>
+</svg>

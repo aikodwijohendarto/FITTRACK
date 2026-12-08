@@ -1,0 +1,34 @@
+@media (max-width: 48rem) {
+  .wrap { padding-inline: 1rem; }
+  .bar { flex-wrap: wrap; gap: .8rem 1.5rem; }
+  nav ul { gap: .25rem 1rem; }
+  .intro { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-photo { width: 100%; object-position: 62% center; }
+  .hero::before { background: linear-gradient(90deg,rgba(12,16,12,.96),rgba(12,16,12,.79) 52%,rgba(12,16,12,.34)); }
+  .hero p { max-width: 24rem; }
+  .gallery { gap: 1rem; }
+}
+@media (max-width: 36rem) {
+  .hero-copy { padding-block: 3.5rem; }
+  .gallery { grid-template-columns: 1fr; }
+  .actions { gap: .6rem; }
+  .plan { padding: 1.25rem; }
+  .footer-inner { gap: 1rem; }
+  th,td { padding-inline: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+@media (max-width: 62rem) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .catalog-intro, .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .plan-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+  .coach-layout { grid-template-columns: minmax(0, 1fr); }
+  .coach-photo { width: min(100%, 28rem); margin-inline: auto; }
+}

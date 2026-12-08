@@ -1,0 +1,39 @@
+@base = http://127.0.0.1:3000/api/membership-plans
+
+### List all
+GET {{base}}
+
+### Create
+# @name createPlan
+POST {{base}}
+Content-Type: application/json
+
+{"name":"Weekend Studio","category":"regular","price":85000,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
+
+### Read the ID returned by Create
+@id = {{createPlan.response.body.$.id}}
+GET {{base}}/{{id}}
+
+### Update one field
+PATCH {{base}}/{{id}}
+Content-Type: application/json
+
+{"price":95000}
+
+### Delete
+DELETE {{base}}/{{id}}
+
+### Read after delete (404)
+GET {{base}}/{{id}}
+
+### Invalid price (400)
+POST {{base}}
+Content-Type: application/json
+
+{"name":"Invalid price","category":"regular","price":-1,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
+
+### Duplicate of a seeded plan (409)
+POST {{base}}
+Content-Type: application/json
+
+{"name":"Foundation","category":"regular","price":85000,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
