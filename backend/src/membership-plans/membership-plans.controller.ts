@@ -1,4 +1,5 @@
 import {
+  UseGuards,
   Body,
   Controller,
   Delete,
@@ -13,10 +14,12 @@ import { CreateMembershipPlanDto } from './dto/create-membership-plan.dto';
 import { UpdateMembershipPlanDto } from './dto/update-membership-plan.dto';
 import { MembershipPlansService } from './membership-plans.service';
 
+import { JwtGuard } from '../auth/jwt.guard';
 @Controller('membership-plans')
 export class MembershipPlansController {
   constructor(private readonly plans: MembershipPlansService) {}
 
+  @UseGuards(JwtGuard)
   @Post()
   create(@Body() data: CreateMembershipPlanDto) {
     return this.plans.create(data);
@@ -32,6 +35,7 @@ export class MembershipPlansController {
     return this.plans.findOne(id);
   }
 
+  @UseGuards(JwtGuard)
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -40,6 +44,7 @@ export class MembershipPlansController {
     return this.plans.update(id, data);
   }
 
+  @UseGuards(JwtGuard)
   @Delete(':id')
   @HttpCode(204)
   remove(@Param('id', ParseIntPipe) id: number) {

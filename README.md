@@ -1,4 +1,41 @@
-# FitTrack Fitness Club — Tugas 9 & Tugas 10
+# FitTrack Fitness Club | Tugas 9, 10 dan 11
+
+## Tugas 11 | JWT Auth dan Keamanan Dasar
+
+Katalog bisa dibaca semua pengunjung. Untuk mengelola paket, buka [Membership](http://127.0.0.1:3000/pages/membership.html), pilih **Register**, lalu isi email, kata sandi (minimal 8 karakter, maksimal 72 byte), dan kode undangan pengelola dari `MANAGER_INVITE`. Setelah itu pilih **Sign in**. Gunakan **Add plan**, **Edit**, dan **Delete** untuk menguji CRUD. **Sign out** menghapus token dari memori browser. Muat ulang halaman juga mengakhiri sesi di browser.
+
+### Instalasi lokal
+
+Gunakan Node.js 24.9+ dan PostgreSQL dengan database kosong atau database FitTrack Tugas 10. Dari direktori `backend`, jalankan `npm ci`. Salin `.env.example` ke `.env` jika belum ada. Isi `DATABASE_URL`, `JWT_SECRET` dan `MANAGER_INVITE`. Untuk dua nilai terakhir, jalankan perintah berikut dua kali dan gunakan nilai berbeda. Jangan unggah file .env.
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+```powershell
+npx prisma generate
+npx prisma migrate deploy
+npm run db:seed
+npm run build
+npm test -- --runInBand
+npm run test:e2e -- --runInBand
+npm run start:dev
+```
+
+React di `backend/frontend/manager.jsx` mengelola registrasi, login dan kontrol paket. esbuild menghasilkan JS dan CSS secara otomatis saat build atau start. Jalankan `npm run ui` setelah mengedit JSX ketika server sedang berjalan. Form detail dan katalog tetap menggunakan JavaScript di `gym-website/js`.
+
+### Verifikasi
+
+- `POST /api/auth/register` menerima email, password dan invite. Server hanya menyimpan hash bcrypt dengan faktor biaya 12. Undangan salah menghasilkan 403, email duplikat menghasilkan 409.
+- `POST /api/auth/login` menerima email dan password. Respons berhasil memuat accessToken dengan masa berlaku 15 menit.
+- `GET /api/auth/me` dan operasi POST, PATCH, DELETE paket memerlukan `Authorization: Bearer <token>`. JwtGuard memeriksa token dan akun. Token hilang, salah, atau kedaluwarsa menghasilkan 401. Untuk koleksi REST Client, set FITTRACK_EMAIL dan FITTRACK_PASSWORD di lingkungan VS Code lalu jalankan request login.
+- Helmet di `backend/src/main.ts` memasang header keamanan termasuk Content-Security-Policy. React merender nama paket sebagai teks dan katalog memakai textContent untuk mengurangi risiko XSS.
+- [Bukti Tugas 11](docs/screenshots/tugas-11/) memuat tangkapan Chrome DevTools dan hasil kueri psql yang ditampilkan di browser. Server pengujian memakai port 3111 dan kunci sementara yang terpisah dari server utama.
+
+## Arsip Tugas 9 dan 10
+
+Untuk menjalankan versi terbaru gunakan langkah instalasi Tugas 11 di atas. Panduan di bawah mendokumentasikan versi sebelumnya.
+
 
 Aplikasi web full-stack **FitTrack Fitness Club** dengan frontend katalog Membership (`gym-website/`) dan backend REST API **NestJS + PostgreSQL + Prisma ORM** (`backend/`).
 

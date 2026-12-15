@@ -1,6 +1,18 @@
 const endpoint = '/api/membership-plans';
 async function api(path = '', options = {}) {
-  const response = await fetch(endpoint + path, { cache: 'no-store', ...options });
+  return request(endpoint + path,options);
+}
+
+let onExpired;
+let accessToken;
+function setAuthorization(token) {
+  accessToken = token;
+}
+async function request(path, options = {}) {
+  const headers = new Headers(options.headers);
+  if (accessToken) headers.set('Authorization', 'Bearer ' + accessToken);
+  const response = await fetch(path, { cache: 'no-store', ...options, headers });
+  if (response.status === 401 && accessToken) onExpired();
   if (response.status === 204) return;
   const result = await response.json();
   if (!response.ok) {

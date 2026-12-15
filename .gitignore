@@ -4,3 +4,6 @@ backend/coverage/
 *.log
 .env
 .env.local
+
+gym-website/js/manager.bundle.js
+gym-website/js/manager.bundle.css

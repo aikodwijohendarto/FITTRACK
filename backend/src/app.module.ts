@@ -1,3 +1,4 @@
+import { AuthModule } from './auth/auth.module';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -5,7 +6,7 @@ import { MembershipPlansModule } from './membership-plans/membership-plans.modul
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
-  imports: [PrismaModule, MembershipPlansModule],
+  imports: [PrismaModule, AuthModule, MembershipPlansModule],
   controllers: [AppController],
   providers: [AppService],
 })

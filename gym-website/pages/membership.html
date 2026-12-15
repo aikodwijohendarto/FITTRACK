@@ -11,7 +11,9 @@
   <link href="../css/responsive.css" rel="stylesheet">
   <script defer src="../js/plan-common.js"></script>
   <script defer src="../js/membership.js"></script>
+  <link rel="stylesheet" href="../js/manager.bundle.css">
   <script defer src="../js/manage-plans.js"></script>
+  <script defer src="../js/manager.bundle.js"></script>
  </head>
  <body>
   <a class="skip" href="#main">
@@ -87,13 +89,8 @@
        <dd>IDR 50,000 <span>one time</span></dd>
       </dl>
      </div>
-    <button class="action" type="button" id="add-plan" hidden>Add plan</button>
+    <div id="manager"></div>
     <p id="plan-notice" role="status"></p>
-    <div id="manage-plans" hidden>
-     <label>Saved package <select id="managed-plan"></select></label>
-     <button class="manage-button" type="button" id="edit-saved">Edit</button>
-     <button class="manage-button" type="button" id="delete-saved">Delete</button>
-    </div>
      <dialog id="plan-editor" aria-labelledby="editor-title">
       <form>
        <h2 id="editor-title">Add plan</h2>

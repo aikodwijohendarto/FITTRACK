@@ -1,0 +1,49 @@
+.manager {
+  background: #edf0e8;
+  border-radius: 1.65rem;
+  padding: 1.35rem clamp(1rem, 3vw, 2rem);
+  margin: 1.5rem 0;
+}
+.manager-row,
+.manager form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.manager strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.manager form {
+  margin-top: 1rem;
+  align-items: end;
+}
+.manager label {
+  flex: 1;
+  min-width: min(100%, 12rem);
+  font-weight: bold;
+}
+.manager input {
+  display: block;
+  margin-top: 0.35rem;
+  background: white;
+  border: 1px solid #a7aea0;
+  border-radius: 1rem;
+  padding: 0.72rem 1rem;
+  width: 100%;
+  font-weight: 400;
+}
+.manager button {
+  border-radius: 2rem;
+  padding: 0.75rem 1.2rem;
+}
+.manager p {
+  margin: 1rem 0 0;
+}
+.manager #manage-plans {
+  margin: 1rem 0 0;
+}
+.manager select {
+  max-width: 100%;
+}

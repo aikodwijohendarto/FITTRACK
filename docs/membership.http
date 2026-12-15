@@ -1,11 +1,26 @@
 @base = http://127.0.0.1:3000/api/membership-plans
 
+### Sign in first with a registered manager (REST Client environment variables)
+# @name login
+POST http://127.0.0.1:3000/api/auth/login
+Content-Type: application/json
+
+{"email":"{{$processEnv FITTRACK_EMAIL}}","password":"{{$processEnv FITTRACK_PASSWORD}}"}
+
+### Private profile
+GET http://127.0.0.1:3000/api/auth/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### No token (401)
+GET http://127.0.0.1:3000/api/auth/me
+
 ### List all
 GET {{base}}
 
 ### Create
 # @name createPlan
 POST {{base}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {"name":"Weekend Studio","category":"regular","price":85000,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
@@ -16,24 +31,28 @@ GET {{base}}/{{id}}
 
 ### Update one field
 PATCH {{base}}/{{id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {"price":95000}
 
 ### Delete
 DELETE {{base}}/{{id}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
 
 ### Read after delete (404)
 GET {{base}}/{{id}}
 
 ### Invalid price (400)
 POST {{base}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {"name":"Invalid price","category":"regular","price":-1,"durationDays":2,"benefits":["Gym-floor access"],"active":true}
 
 ### Duplicate of a seeded plan (409)
 POST {{base}}
+Authorization: Bearer {{login.response.body.$.accessToken}}
 Content-Type: application/json
 
 {"name":"Foundation","category":"regular","price":85000,"durationDays":2,"benefits":["Gym-floor access"],"active":true}

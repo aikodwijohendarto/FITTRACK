@@ -5,15 +5,12 @@ let availablePlans = [];
 let editingId = null;
 let saving = false;
 
-async function refresh() {
+let onPlans;
+async function refresh(savedId) {
   const plans = await api();
   availablePlans = plans;
   renderCatalogue(plans);
-  const picker = document.querySelector('#managed-plan');
-  const previous = picker.value;
-  picker.replaceChildren(...plans.map(p => new Option(p.category + ' / ' + p.name, String(p.id))));
-  if (plans.some(p => String(p.id) === previous)) picker.value = previous;
-  document.querySelector('#manage-plans').hidden = !plans.length;
+  onPlans(plans, savedId);
 }
 
 const templates = [
@@ -181,32 +178,11 @@ form.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
     editor.close();
     document.querySelector('#plan-' + data.category).checked = true;
-    await refresh();
-    document.querySelector('#managed-plan').value = String(saved.id);
+    await refresh(saved.id);
     notice.textContent = data.name + ' saved.';
   } catch (error) {
     (editor.open ? editor.querySelector('[role="alert"]') : notice).textContent = error.message;
   } finally { saving = false; }
 });
 
-const selectedPlan = () => availablePlans.find(p => p.id === Number(document.querySelector('#managed-plan').value));
-document.querySelector('#edit-saved').addEventListener('click', () => openEditor(selectedPlan()));
-document.querySelector('#delete-saved').addEventListener('click', async () => {
-  const plan = selectedPlan();
-  if (!plan || !window.confirm('Delete ' + plan.name + '?')) return;
-  try {
-    await api('/' + plan.id, { method: 'DELETE' });
-    await refresh();
-    notice.textContent = plan.name + ' deleted.';
-  } catch (error) { notice.textContent = error.message; }
-});
-
 form.querySelector('[data-cancel]').addEventListener('click', () => editor.close());
-const add = document.querySelector('#add-plan');
-add.addEventListener('click', () => openEditor(null));
-if (location.protocol !== 'file:') {
-  refresh().then(() => { add.hidden = false; })
-    .catch(() => { notice.textContent = 'Management is unavailable. Open this page through the FitTrack server.'; });
-}
-
-if (location.protocol === 'file:') notice.textContent = 'Open this page through the FitTrack server to manage packages.';

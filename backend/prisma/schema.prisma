@@ -27,3 +27,12 @@ model MembershipPlan {
   @@unique([category, name])
   @@map("membership_plans")
 }
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
