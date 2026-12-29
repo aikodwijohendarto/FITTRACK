@@ -5,7 +5,7 @@
   margin: 1.5rem 0;
 }
 .manager-row,
-.manager form {
+.manager > form {
   display: flex;
   gap: 0.75rem;
   align-items: center;
@@ -15,7 +15,7 @@
   margin-right: auto;
   overflow-wrap: anywhere;
 }
-.manager form {
+.manager > form {
   margin-top: 1rem;
   align-items: end;
 }
@@ -24,26 +24,161 @@
   min-width: min(100%, 12rem);
   font-weight: bold;
 }
-.manager input {
+.manager input,
+.manager textarea,
+.manager select {
   display: block;
   margin-top: 0.35rem;
   background: white;
   border: 1px solid #a7aea0;
-  border-radius: 1rem;
-  padding: 0.72rem 1rem;
+  border-radius: 0.85rem;
+  padding: 0.68rem 0.95rem;
   width: 100%;
+  font: inherit;
   font-weight: 400;
+  color: #202420;
+}
+.manager textarea {
+  resize: vertical;
+  min-height: 5rem;
 }
 .manager button {
   border-radius: 2rem;
-  padding: 0.75rem 1.2rem;
+  padding: 0.72rem 1.2rem;
+  cursor: pointer;
+}
+.manager button:disabled,
+.manager input:disabled,
+.manager textarea:disabled,
+.manager select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.manager button:focus-visible,
+.manager input:focus-visible,
+.manager textarea:focus-visible,
+.manager select:focus-visible {
+  outline: 3px solid #202420;
+  outline-offset: 2px;
 }
 .manager p {
   margin: 1rem 0 0;
 }
 .manager #manage-plans {
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
+  display: flex;
+  gap: 0.65rem;
+  align-items: end;
+  flex-wrap: wrap;
 }
-.manager select {
+.manager #manage-plans label {
+  flex: 1 1 16rem;
+}
+.manager #manage-plans select {
   max-width: 100%;
+}
+
+.ai-panel {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #c3cabd;
+  border-radius: 1.25rem;
+}
+.ai-panel-head h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+.ai-panel-head p {
+  margin: 0;
+  color: #3d443c;
+  font-size: 0.95rem;
+}
+.ai-prompt-form {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.ai-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.ai-counter {
+  font-size: 0.875rem;
+  color: #464e45;
+}
+.ai-alert {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #c97b7b;
+  background: #fdf2f2;
+  color: #821616;
+  font-weight: 600;
+}
+.ai-draft-form {
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #d5dbd0;
+  display: grid;
+  gap: 0.9rem;
+}
+.ai-draft-banner {
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #8a9e68;
+  background: #f2f8e4;
+  color: #202420;
+  display: grid;
+  gap: 0.2rem;
+}
+.ai-draft-banner strong {
+  margin: 0;
+}
+.ai-source {
+  color: #444d42;
+  font-size: 0.85rem;
+}
+.ai-fallback-note {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid #b58d3d;
+  background: #fcf7e8;
+  color: #4d3808;
+  font-weight: 600;
+}
+.ai-draft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ai-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ai-checkbox input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.ai-draft-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .ai-draft-grid {
+    grid-template-columns: 1fr;
+  }
 }
