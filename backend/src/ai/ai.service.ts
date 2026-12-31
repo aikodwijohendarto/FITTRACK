@@ -33,7 +33,10 @@ const SYSTEM_INSTRUCTION = [
 
 @Injectable()
 export class AiService {
-  private readonly timeoutMs = 15000;
+  private readonly timeoutMs = (() => {
+    const parsed = Number(process.env.AI_TIMEOUT_MS ?? 15000);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 15000;
+  })();
 
   async generatePlanDraft(prompt: string): Promise<PlanDraftResponse> {
     const config = this.resolveProviderConfig();
@@ -184,7 +187,8 @@ export class AiService {
     };
 
     if (config.provider === 'openrouter') {
-      headers['HTTP-Referer'] = 'http://127.0.0.1:3000';
+      headers['HTTP-Referer'] =
+        process.env.APP_PUBLIC_URL?.trim() || 'http://127.0.0.1:3000';
       headers['X-Title'] = 'FitTrack Membership Assistant';
     }
 

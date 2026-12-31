@@ -1,6 +1,7 @@
 async function updatePreview() {
   if (location.protocol === 'file:') return;
-  const response = await fetch('/api/membership-plans', { cache: 'no-store' });
+  const apiBase = (window.__FITTRACK_API_BASE__ || '').replace(/\/+$/, '');
+  const response = await fetch(apiBase + '/api/membership-plans', { cache: 'no-store' });
   if (!response.ok) return;
   const plans = await response.json();
   const plan = plans.find(item => item.id === 2 && item.active) ?? plans.find(item => item.active);

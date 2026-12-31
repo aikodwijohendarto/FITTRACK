@@ -7,3 +7,4 @@ backend/coverage/
 
 gym-website/js/manager.bundle.js
 gym-website/js/manager.bundle.css
+gym-website/js/runtime-config.js

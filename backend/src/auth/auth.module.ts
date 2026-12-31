@@ -13,9 +13,14 @@ import { JwtGuard } from './jwt.guard';
           throw new Error(
             'Set JWT_SECRET (at least 32 characters) in backend/.env',
           );
+        const parsedExpires = Number(process.env.JWT_EXPIRES_IN ?? 900);
+        const expiresIn =
+          Number.isFinite(parsedExpires) && parsedExpires > 0
+            ? Math.floor(parsedExpires)
+            : 900;
         return {
           secret,
-          signOptions: { expiresIn: 900, algorithm: 'HS256' },
+          signOptions: { expiresIn, algorithm: 'HS256' },
           verifyOptions: { algorithms: ['HS256'] },
         };
       },

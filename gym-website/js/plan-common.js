@@ -1,6 +1,7 @@
+const apiBase = (window.__FITTRACK_API_BASE__ || '').replace(/\/+$/, '');
 const endpoint = '/api/membership-plans';
 async function api(path = '', options = {}) {
-  return request(endpoint + path,options);
+  return request(endpoint + path, options);
 }
 
 let onExpired;
@@ -11,7 +12,8 @@ function setAuthorization(token) {
 async function request(path, options = {}) {
   const headers = new Headers(options.headers);
   if (accessToken) headers.set('Authorization', 'Bearer ' + accessToken);
-  const response = await fetch(path, { cache: 'no-store', ...options, headers });
+  const url = /^https?:\/\//i.test(path) ? path : apiBase + path;
+  const response = await fetch(url, { cache: 'no-store', ...options, headers });
   if (response.status === 401 && accessToken) onExpired();
   if (response.status === 204) return;
   const result = await response.json();
