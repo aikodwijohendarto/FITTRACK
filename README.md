@@ -1,4 +1,20 @@
-# FitTrack Fitness Club | Tugas 9, 10, 11 dan 13
+# FitTrack Fitness Club | Tugas 9, 10, 11, 13 dan 14
+
+## Tugas 14 | Deployment Aplikasi Web Full-Stack
+
+Aplikasi FitTrack (frontend katalog + autentikasi JWT Pekan 11 + AI Plan Draft Assistant Pekan 13) di-deploy ke lingkungan production lintas origin dan lintas platform:
+
+- **Frontend Production (Vercel)**: https://fittrack-web-nine.vercel.app (halaman Membership & AI Draft: https://fittrack-web-nine.vercel.app/pages/membership.html)
+- **Backend API Production (Railway)**: https://fittrack-api-production-846ea05e.up.railway.app (health check: https://fittrack-api-production-846ea05e.up.railway.app/api/health)
+- **Database Production**: **Railway Managed PostgreSQL 18** (`postgres-ssl:18`, volume persisten `/var/lib/postgresql/data`, koneksi jaringan internal `${{Postgres.DATABASE_URL}}`, migrasi production melalui `npx prisma migrate deploy` dan seed idempotent pada `preDeployCommand`).
+- **Audit Konfigurasi & CORS**: Host/port (`HOST=0.0.0.0`, `PORT`), `CORS_ORIGIN`, `JWT_EXPIRES_IN`, `AI_TIMEOUT_MS`, `APP_PUBLIC_URL`, dan `API_BASE_URL` (build-time `gym-website/js/runtime-config.js` via `scripts/build-frontend.mjs`) dipindahkan ke environment variable. Backend mengaktifkan `app.enableCors()` dengan allowlist origin Vercel serta `Helmet crossOriginResourcePolicy: 'cross-origin'`.
+- **Laporan & Bukti Production**: [docs/tugas-14-report.md](docs/tugas-14-report.md) dan tangkapan layar asli di [docs/screenshots/tugas-14/](docs/screenshots/tugas-14/).
+
+| Pengujian Production | Bukti |
+| --- | --- |
+| Aplikasi & fitur AI Plan Draft berjalan live di `https://fittrack-web-nine.vercel.app` | [01](docs/screenshots/tugas-14/01-prod-app-ai-draft.png) |
+| DevTools Network (Headers): preflight CORS `OPTIONS /api/ai/plan-draft` (`204`, `Access-Control-Allow-Origin`) | [02](docs/screenshots/tugas-14/02-prod-devtools-cors-headers.png) |
+| DevTools Network (Response): respons JSON `POST /api/ai/plan-draft` lintas origin (`200 OK`) | [03](docs/screenshots/tugas-14/03-prod-devtools-ai-response.png) |
 
 ## Tugas 13 | Integrasi Layanan Kecerdasan Buatan (AI) Berbasis API
 
